@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- Recording indicator (ROADMAP P1-17): a red frame around what is being recorded. Click-through,
+     excluded from capture (recordingIndicator.js). Body class: recording | paused. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+  <title>Castora recording</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+    .frame { position: fixed; inset: 0; border: 4px solid #ff3b5c; border-radius: 2px; box-sizing: border-box; transition: border-color 0.2s; }
+    body.paused .frame { border-color: #f59e0b; border-style: dashed; }
+  </style>
+</head>
+<body class="recording"><div class="frame"></div></body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: castora-media:; media-src 'self' castora-media: blob:; connect-src 'self' castora-media:; worker-src 'self' blob:" />
+  <title>Castora Editor</title>
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+  <header class="topbar">
+    <img class="logo" src="../../assets/icon.png" alt="" />
+    <input id="title" class="title-input" type="text" spellcheck="false" />
+    <span id="save-status" class="save-status"></span>
+    <div class="spacer"></div>
+    <button id="btn-undo" class="icon-btn" title="Undo (Ctrl+Z)">↶</button>
+    <button id="btn-redo" class="icon-btn" title="Redo (Ctrl+Shift+Z)">↷</button>
+    <button id="btn-quick-export" class="btn" title="Export with your last settings into VideosCastoraExports and copy the file (Ctrl+Shift+E)">⚡ Quick export</button>
+    <button id="btn-export" class="btn btn-primary" title="Export… (Ctrl+E)">Export</button>
+  </header>
+
+  <div class="workspace">
+    <section class="stage">
+      <div id="preview-wrap" class="preview-wrap">
+        <canvas id="preview"></canvas>
+        <button id="crop-done" class="btn btn-primary crop-done hidden" title="Enter">✓ Done cropping</button>
+      </div>
+
+      <div class="transport">
+        <button id="btn-play" class="play-btn" title="Play / pause (Space)">▶</button>
+        <span id="time" class="time">0:00.0 / 0:00.0</span>
+        <div class="spacer"></div>
+        <button id="btn-split" class="tool-btn" title="Split clip at playhead (S)">✂ Split</button>
+        <button id="btn-delete" class="tool-btn" title="Delete selected clip, zoom or overlay (Del)">🗑 Delete</button>
+        <button id="btn-add-zoom" class="tool-btn" title="Add zoom at playhead (Z)">🔍 Add zoom</button>
+        <button id="btn-add-text" class="tool-btn" title="Add text at playhead (T). Arrows, boxes and blur: Overlays tab">T Add text</button>
+        <div class="spacer"></div>
+        <button id="btn-tl-out" class="icon-btn" title="Zoom timeline out">−</button>
+        <button id="btn-tl-fit" class="tool-btn" title="Fit timeline">Fit</button>
+        <button id="btn-tl-in" class="icon-btn" title="Zoom timeline in (Ctrl+wheel)">+</button>
+      </div>
+
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <aside id="inspector" class="inspector"></aside>
+  </div>
+
+  <!-- Hidden media sources for the preview (kept in the DOM so they keep decoding) -->
+  <video id="v-screen" class="offscreen" playsinline preload="auto"></video>
+  <video id="v-camera" class="offscreen" playsinline muted preload="auto"></video>
+
+  <!-- Loading -->
+  <div id="loading" class="overlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div id="loading-text">Opening project…</div>
+      <div class="progress"><div id="loading-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- Export -->
+  <div id="export-modal" class="overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Export</h2>
+        <button id="export-close" class="icon-btn" title="Close">✕</button>
+      </div>
+
+      <div id="export-form">
+        <div class="field">
+          <span>Format</span>
+          <div class="seg" id="ex-format"></div>
+        </div>
+        <div class="field mp4-only">
+          <span>Resolution</span>
+          <div class="seg" id="ex-resolution"></div>
+        </div>
+        <div class="field gif-only">
+          <span>Width</span>
+          <div class="seg" id="ex-gif-width"></div>
+        </div>
+        <div class="field">
+          <span>Frame rate</span>
+          <div class="seg" id="ex-fps"></div>
+        </div>
+        <div class="field mp4-only" id="ex-codec-field">
+          <span>Codec</span>
+          <div class="seg" id="ex-codec"></div>
+        </div>
+        <div class="field mp4-only">
+          <span>Quality</span>
+          <div class="seg" id="ex-quality"></div>
+        </div>
+        <p id="ex-summary" class="muted"></p>
+        <div class="modal-actions">
+          <button id="ex-start" class="btn btn-primary">Export</button>
+        </div>
+      </div>
+
+      <div id="export-progress" class="hidden">
+        <div id="ex-stage" class="ex-stage">Preparing…</div>
+        <div class="progress big"><div id="ex-bar"></div></div>
+        <div id="ex-eta" class="muted small"></div>
+        <div class="modal-actions">
+          <button id="ex-cancel" class="btn">Cancel</button>
+        </div>
+      </div>
+
+      <div id="export-done" class="hidden">
+        <div class="done-check">✓</div>
+        <p id="ex-done-text"></p>
+        <div class="modal-actions">
+          <button id="ex-reveal" class="btn">Show in folder</button>
+          <button id="ex-open" class="btn">Open</button>
+          <button id="ex-copy" class="btn" title="Copy the video file, then paste it into a chat, an email or a folder">Copy file</button>
+          <button id="ex-again" class="btn btn-primary">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

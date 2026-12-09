@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Area-selection overlay (ROADMAP P1-11): transparent, covers one display; drag a rectangle. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <title>Select recording area</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; cursor: crosshair; user-select: none;
+      font: 13px/1.4 "Segoe UI", system-ui, sans-serif; color: #fff; }
+    #tint { position: fixed; inset: 0; background: rgba(9, 9, 11, 0.45); }
+    #box { position: fixed; display: none; outline: 2px solid #8B5CF6; box-shadow: 0 0 0 99999px rgba(9, 9, 11, 0.45); }
+    #box.show { display: block; }
+    #size { position: absolute; left: 0; top: -28px; padding: 3px 8px; border-radius: 6px; background: #4F46E5; white-space: nowrap; }
+    #actions { position: absolute; right: 0; bottom: -46px; display: flex; gap: 8px; }
+    #actions.hidden { display: none; }
+    button { font: inherit; border: 0; border-radius: 8px; padding: 7px 14px; cursor: pointer; color: #fff; background: #27272A; }
+    button.primary { background: linear-gradient(135deg, #4F46E5, #9333EA); }
+    #hint { position: fixed; left: 50%; top: 32px; transform: translateX(-50%); padding: 10px 16px; border-radius: 10px;
+      background: rgba(24, 24, 27, 0.92); box-shadow: 0 8px 24px rgba(0,0,0,.35); pointer-events: none; }
+    body.has-box #tint { display: none; }
+  </style>
+</head>
+<body>
+  <div id="tint"></div>
+  <div id="box"><span id="size"></span><div id="actions" class="hidden"><button id="btn-cancel">Cancel</button><button id="btn-ok" class="primary">Use this area</button></div></div>
+  <div id="hint">Drag to select the area to record · Enter to confirm · Esc to cancel</div>
+  <script src="js/region.js"></script>
+</body>
+</html>

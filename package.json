@@ -1,0 +1,74 @@
+{
+  "name": "castora",
+  "productName": "Castora",
+  "version": "0.2.0",
+  "description": "Castora by DevAPIHub - screen recorder and video editor for Windows",
+  "homepage": "https://devapihub.cloud",
+  "main": "src/main/main.js",
+  "scripts": {
+    "postinstall": "node scripts/vendor.js",
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "selftest": "electron . --selftest",
+    "selftest:ai": "electron . --selftest-ai",
+    "selftest:asr": "electron . --selftest --with-asr",
+    "icons": "electron scripts/make-icons.js",
+    "dist:win": "electron-builder --win",
+    "notices": "node scripts/notices.js",
+    "license": "node scripts/license-tool.js"
+  },
+  "author": {
+    "name": "DevAPIHub",
+    "url": "https://devapihub.cloud"
+  },
+  "license": "UNLICENSED",
+  "build": {
+    "appId": "cloud.devapihub.castora",
+    "productName": "Castora",
+    "copyright": "Copyright © 2026 DevAPIHub",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Castora",
+      "uninstallDisplayName": "Castora"
+    },
+    "extraResources": [
+      {
+        "from": "src/assets/THIRD_PARTY_NOTICES.txt",
+        "to": "THIRD_PARTY_NOTICES.txt"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@mediapipe/tasks-vision": "^1.3.0",
+    "@sapphi-red/web-noise-suppressor": "^0.4.2",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "gifenc": "^1.0.3",
+    "mediabunny": "^1.66.5"
+  },
+  "dependencies": {
+    "uiohook-napi": "^1.5.5"
+  }
+}

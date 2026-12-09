@@ -1,0 +1,52 @@
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  height: 100%;
+  background: #1c1c1f;
+  color: #f2f2f5;
+  font: 13px "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+.bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 14px;
+  -webkit-app-region: drag; /* drag the bar around */
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff3b30;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.dot.paused { background: #ffcc00; animation: none; }
+
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+.time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 56px;
+  flex: 1;
+}
+
+.cb-btn {
+  -webkit-app-region: no-drag;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  background: #34343a;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.cb-btn:hover { background: #45454d; }
+.cb-btn.stop { background: #ff3b30; font-weight: 600; }
+.cb-btn.stop:hover { background: #ff5a51; }
+.cb-btn.ghost { background: transparent; padding: 6px 8px; }

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Recording</title>
+  <link rel="stylesheet" href="controlbar.css" />
+</head>
+<body>
+  <div class="bar">
+    <span id="cb-dot" class="dot"></span>
+    <span id="cb-time" class="time">00:00</span>
+    <button id="cb-pause" class="cb-btn">Pause</button>
+    <button id="cb-stop" class="cb-btn stop">Stop</button>
+    <button id="cb-cancel" class="cb-btn ghost" title="Discard recording">✕</button>
+  </div>
+  <script src="js/util.js"></script>
+  <script src="js/controlbar.js"></script>
+</body>
+</html>
