@@ -5,6 +5,7 @@
 
 ## Current status (2026-12-09, v0.2.0 feature-complete; owner closed the project for now)
 - **State:** All agent-doable recording work is done, including P1-15a. On 2026-12-09 the owner chose to **skip the remaining Editor and AI follow-ups** (P2-09, P2-13a, P2-14a, P2-15a, P2-16c, P2-17b, P4-05, P4-06c, P4-07) and finish. They stay open in the ROADMAP for a future session. Only start them if the owner asks.
+- **Source:** public GitHub repo https://github.com/saroj8455/castora (branch `main`, first pushed 2026-12-09). It has no LICENSE file, so all rights are reserved. Never commit `.env`, `dist/` or the license private key (they live outside git or are ignored).
 - **Left for the owner (not agent work):** P6-08 sales/delivery + `LICENSE_ENFORCED`, P6-01b trademark, P6-02 code signing, P6-06b privacy policy, P6-03 auto-update hosting, P6-07 macOS.
 
 ## History of the status (2026-12-08, end of session 3)
